@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="weather-card">
+        <h1>{{ weather.city }}, {{ weather.country }}</h1>
+        
+        <div class="weather-main">
+            <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="{{ weather.description }}">
+            <div class="temp">{{ weather.temp }}°C</div>
+        </div>
+        
+        <div class="weather-description">{{ weather.description }}</div>
+        
+        <div class="weather-details">
+            <div class="detail">
+                <span>Feels Like</span>
+                <span>{{ weather.feels_like }}°C</span>
+            </div>
+            <div class="detail">
+                <span>Humidity</span>
+                <span>{{ weather.humidity }}%</span>
+            </div>
+            <div class="detail">
+                <span>Wind Speed</span>
+                <span>{{ weather.wind_speed }} m/s</span>
+            </div>
+            <div class="detail">
+                <span>Pressure</span>
+                <span>{{ weather.pressure }} hPa</span>
+            </div>
+        </div>
+        
+        <a href="{{ url_for('index') }}" class="back-btn">Search Again</a>
+    </div>
+{% endblock %}
